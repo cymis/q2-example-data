@@ -27,7 +27,7 @@ jobs:
           images: ghcr.io/cymis/qiime2-plugin-example-data
           tags: |
             type=ref,event=tag
-            type=raw,value=2026.7
+            type=raw,value=2026.10
       - uses: docker/build-push-action@v6
         with:
           context: .
