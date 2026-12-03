@@ -29,18 +29,18 @@ reuse standard QIIME 2 types such as `SampleData[SequencesWithQuality]`,
 Run the test suite inside the same QIIME 2 base container used for publishing.
 
 ```bash
-docker run --rm -v "$PWD:/work" -w /work quay.io/qiime2/tiny:2026.7 \
-  bash -lc 'conda run -n rachis-tiny-2026.7 python -m pip install pytest ruff && \
-  conda run -n rachis-tiny-2026.7 python -m pip install -e . --no-deps --no-build-isolation && \
-  conda run -n rachis-tiny-2026.7 python -m pytest && \
-  conda run -n rachis-tiny-2026.7 ruff check .'
+docker run --rm -v "$PWD:/work" -w /work quay.io/qiime2/tiny:2026.10 \
+  bash -lc 'conda run -n rachis-tiny-2026.10 python -m pip install pytest ruff && \
+  conda run -n rachis-tiny-2026.10 python -m pip install -e . --no-deps --no-build-isolation && \
+  conda run -n rachis-tiny-2026.10 python -m pytest && \
+  conda run -n rachis-tiny-2026.10 ruff check .'
 ```
 
 ## Current status
 
 - Modern `pyproject.toml` packaging with a `qiime2.plugins` entry point
 - Versioning through `versioningit`, with a source-tree fallback version
-- Reproducible development and release container based on QIIME 2 2026.7
+- Reproducible development and release container based on QIIME 2 2026.10
 - Pytest, Ruff, Pyright, coverage, nox, and GitHub Actions scaffolding
 - Two fixed, checksum-verified Gut-to-Soil source actions
 - No custom transformers or new semantic types
